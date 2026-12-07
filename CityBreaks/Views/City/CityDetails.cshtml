@@ -1,0 +1,33 @@
+@model City
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<h1>@Model.Name</h1>
+
+@if (!Model.Properties.Any())
+{
+    <p>Nenhuma propriedade nesta cidade</p>
+}
+else
+{
+    <table class="table">
+        <tr>
+            <th>Pais</th>
+            <th>Cidade</th>
+            <th>Nome da Propriedade</th>
+            <th>Preco</th>
+        </tr>
+        @foreach (var p in Model.Properties)
+        {
+            <tr>
+                <td>@p.City.Country.CountryName</td>
+                <td>@p.City.Name</td>
+                <td>@p.Name</td>
+                <td>@p.PricePerNight.ToString("C")</td>
+            </tr>
+        }
+            
+    </table>
+}

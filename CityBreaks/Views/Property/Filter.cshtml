@@ -1,0 +1,31 @@
+@model CityBreaks.ViewModels.PropertyFilterViewModel
+
+@{
+    ViewData["Title"] = "Filter";
+}
+
+<h2>title</h2>
+
+<form asp-action="Filter" method="get" class="row g-2 mb-3">
+    <div class="col"><input asp-for="MinPrice" class="form-control"
+                            placeholder="Preco Minimo"/></div>
+    <div class="col"><input asp-for="MaxPrice" class="form-control"
+                            placeholder="Preco Maximo"/></div>
+    <div class="col"><input asp-for="CityName" class="form-control"
+                            placeholder="Nome da Cidade"/></div>
+    <div class="col"><input asp-for="PropertyName" class="form-control"
+                            placeholder="Nome da Propriedade"/></div>
+    <div class="col"><button class="btn btn-primary">Buscar</button></div>
+</form>
+
+<p>@Model.Result.Count Propriedade(s) encontrada(s)</p>
+<table class="table">
+    @foreach (var p in Model.Result)
+    {
+        <tr>
+            <td>@p.Name</td>
+            <td>@p.City!.Name</td>
+            <td>@p.PricePerNight.ToString("C")</td>
+        </tr>
+    }
+</table>
